@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hushwick</title>
+  <meta name="description" content="A party game of secret roles for 4 to 12 friends. Open a lobby, share the code, play on any phone or PC.">
+  <meta name="theme-color" content="#3b2f7a">
+  <meta property="og:title" content="Hushwick">
+  <meta property="og:description" content="Somebody in this village is lying. Join the lobby and find out who.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body data-sky="evening">
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="orb"></div>
+    <svg class="hills" viewBox="0 0 1200 260" preserveAspectRatio="none">
+      <path class="far" d="M0 120C160 40 300 60 460 110s300 40 420-20 220-50 320 10v160H0z"/>
+      <path class="near" d="M0 180c200-70 380-50 600-10s420 20 600-30v120H0z"/>
+    </svg>
+  </div>
+  <header id="bar"></header>
+  <div id="layout">
+    <main id="stage"></main>
+    <aside id="chat" hidden aria-label="Chat"></aside>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="sheet"></dialog>
+  <noscript>Hushwick needs JavaScript. Turn it on for this site and reload.</noscript>
+</body>
+</html>
