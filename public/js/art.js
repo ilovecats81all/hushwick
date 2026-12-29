@@ -1,148 +1,79 @@
-// Every drawing in the game: the vegetable villagers, their houses, role signs and the hills.
-const INK = '#2a1d47';
+// The drawings: twelve cut-paper portraits, the role symbols and the interface icons.
+import { SYMBOLS } from './symbols.js';
+import { readCard } from './roles.js';
 
-// Each villager: roof colour for their house, where the face sits, and the body.
-const FOLK = {
-  turnip: { roof: '#a04fb5', x: 50, y: 62, body: `
-    <path d="M50 30C46 18 34 12 26 14c4 8 12 14 22 17M50 30c0-14 6-22 12-26 4 10 0 20-10 27M52 31c6-10 16-14 26-12-4 9-14 14-25 14" fill="#5aa35a"/>
-    <path d="M50 30c26-4 38 12 36 30-2 18-20 26-31 32-2 2-3 5-5 7-2-2-3-5-5-7-11-6-29-14-31-32-2-18 10-34 36-30z" fill="#fbf1f6"/>
-    <path d="M50 30c26-4 38 12 36 28-10-7-22-4-36-6-14 2-26-1-36 6-2-16 10-32 36-28z" fill="#c569cf"/>` },
-  pumpkin: { roof: '#e06a1f', x: 50, y: 62, body: `
-    <path d="M46 34c0-10-2-16-8-20l10-4c6 6 8 14 7 24z" fill="#4f8a4a"/>
-    <path d="M50 34c10-8 40-4 40 28 0 22-14 32-26 32-6 0-9-3-14-3s-8 3-14 3C24 94 10 84 10 62c0-32 30-36 40-28z" fill="#f58a2d"/>
-    <path d="M32 36c-8 14-8 40 0 55M68 36c8 14 8 40 0 55" fill="none" stroke="#d96c16" stroke-width="3" stroke-linecap="round"/>` },
-  mushroom: { roof: '#c83e3e', x: 50, y: 70, body: `
-    <path d="M32 52h36c0 14 6 24 6 34 0 8-10 10-24 10s-24-2-24-10c0-10 6-20 6-34z" fill="#fdf0dd"/>
-    <path d="M6 52C8 24 28 10 50 10s42 14 44 42c0 6-20 6-44 6S6 58 6 52z" fill="#dd4a4a"/>
-    <g fill="#fff1e4"><ellipse cx="30" cy="32" rx="8" ry="6"/><ellipse cx="58" cy="22" rx="7" ry="5"/><ellipse cx="76" cy="40" rx="7" ry="6"/><ellipse cx="50" cy="44" rx="5" ry="4"/></g>` },
-  onion: { roof: '#d9a016', x: 50, y: 66, body: `
-    <path d="M50 38c-4-12-12-18-10-30 6 4 8 8 10 14 2-8 6-12 12-16 0 14-8 20-12 32z" fill="#8db356"/>
-    <path d="M50 32c6 12 38 14 38 38 0 16-18 24-38 24S12 86 12 70c0-24 32-26 38-38z" fill="#edc04b"/>
-    <path d="M44 42C30 50 24 58 24 72c0 8 3 13 7 17M56 42c14 8 20 16 20 30 0 8-3 13-7 17" fill="none" stroke="#c99422" stroke-width="2.5" stroke-linecap="round"/>` },
-  carrot: { roof: '#ee7a3c', x: 50, y: 50, body: `
-    <path d="M50 28C40 22 32 14 32 6c8 0 14 6 17 14C48 12 50 4 56 0c4 8 2 16-3 22 5-6 12-8 18-7-2 8-10 13-21 13z" fill="#55a04f"/>
-    <path d="M50 24c18-2 30 6 30 18 0 20-16 44-30 57C36 86 20 62 20 42c0-12 12-20 30-18z" fill="#fb8b45"/>
-    <path d="M24 60h12M64 72h10M38 82h9" stroke="#de6a22" stroke-width="3" stroke-linecap="round"/>` },
-  beet: { roof: '#8f2150', x: 50, y: 62, body: `
-    <path d="M48 34C36 28 24 24 22 10c14 0 22 8 27 18 0-12 2-20 10-26 6 10 2 20-6 28 6-8 14-12 24-10-2 10-12 16-25 15z" fill="#4c8f4a"/>
-    <path d="M47 34 28 14M51 32l7-24M53 34l20-12" stroke="#c4376f" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M50 32c24 0 36 14 34 32-2 17-18 25-28 28-3 2-4 5-6 8-2-3-3-6-6-8-10-3-26-11-28-28-2-18 10-32 34-32z" fill="#b52d63"/>` },
-  garlic: { roof: '#8d93c9', x: 50, y: 66, body: `
-    <path d="M44 32c2-8 0-16-2-26h15c-2 10-2 18 0 26z" fill="#e8dcc0"/>
-    <path d="M50 26c8 16 38 18 38 44 0 16-14 24-24 24-6 0-10-3-14-3s-8 3-14 3c-10 0-24-8-24-24 0-26 30-28 38-44z" fill="#f7f3fb"/>
-    <path d="M42 40C30 52 28 74 34 92M58 40c12 12 14 34 8 52" fill="none" stroke="#c9b4dd" stroke-width="3" stroke-linecap="round"/>` },
-  aubergine: { roof: '#4d2f8f', x: 50, y: 62, body: `
-    <path d="M50 18c18 0 22 16 26 32 6 24 0 48-26 48S18 74 24 50c4-16 8-32 26-32z" fill="#6a3fb0"/>
-    <path d="M47 16c0-6-2-10-6-13l10-3c5 5 6 10 5 16 10 2 18 8 20 18-8 0-13-2-17-5-2 5-5 8-9 11-4-3-7-6-9-11-4 3-9 5-17 5 2-10 11-17 23-18z" fill="#4f9a55"/>
-    <path d="M30 56c-3 12-1 22 4 29" fill="none" stroke="#9671d6" stroke-width="4" stroke-linecap="round"/>` },
-  pepper: { roof: '#2f8a4e', x: 50, y: 58, body: `
-    <path d="M46 28c1-9-2-14-8-18l10-5c7 6 9 14 8 23z" fill="#2f6e3b"/>
-    <path d="M50 30c10-10 38-8 38 18 0 24-8 44-20 46-7 1-10-4-18-4s-11 5-18 4C20 92 12 72 12 48c0-26 28-28 38-18z" fill="#4db865"/>
-    <path d="M50 32c-3 5-3 8 0 12 3-4 3-7 0-12z" fill="#2f8a4e"/>
-    <path d="M22 44c-1 12 1 22 5 32" fill="none" stroke="#97e09f" stroke-width="4" stroke-linecap="round"/>` },
-  corn: { roof: '#e9b400', x: 50, y: 46, body: `
-    <path d="M50 4c18 0 26 18 26 42S66 92 50 92 24 70 24 46 32 4 50 4z" fill="#ffd84a"/>
-    <path d="M36 10v24M50 4v24M64 10v24M27 24h46M25 14" stroke="#eab422" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M50 99C28 98 12 82 12 52c12 6 20 14 24 24 4 6 9 10 14 12 5-2 10-6 14-12 4-10 12-18 24-24 0 30-16 46-38 47z" fill="#6bb657"/>
-    <path d="M50 98c-8-4-12-12-14-22M50 98c8-4 12-12 14-22" fill="none" stroke="#4a9140" stroke-width="2.5"/>` },
-  broccoli: { roof: '#1f7a6a', x: 50, y: 70, body: `
-    <path d="M34 50h32c0 14 4 28 6 40 0 6-10 8-22 8s-22-2-22-8c2-12 6-26 6-40z" fill="#b7dc86"/>
-    <path d="M12 46c-6-12 2-24 14-24C28 10 40 4 50 10c10-6 22 0 24 12 12 0 20 12 14 24-4 10-14 12-20 8-4 6-14 6-18 2-4 4-14 4-18-2-6 4-16 2-20-8z" fill="#3f9e58"/>
-    <g fill="none" stroke="#6cc47c" stroke-width="3" stroke-linecap="round"><path d="M22 34c2-4 5-5 9-5M42 22c3-4 7-5 11-4M66 32c4-2 8-1 11 2M40 42c3-3 7-3 10-1"/></g>` },
-  potato: { roof: '#96683a', x: 50, y: 56, body: `
-    <path d="M42 10c22-6 40 8 42 32 2 26-6 52-32 54-26 2-38-16-36-42C17 32 24 15 42 10z" fill="#d2a066"/>
-    <g fill="#a9763f"><ellipse cx="32" cy="28" rx="4" ry="2.5" transform="rotate(-30 32 28)"/><ellipse cx="66" cy="26" rx="3.5" ry="2.2"/><ellipse cx="74" cy="72" rx="3.5" ry="2.4" transform="rotate(40 74 72)"/><ellipse cx="30" cy="78" rx="3" ry="2"/></g>
-    <path d="M54 10c0-6 4-9 9-9-1 6-4 9-9 9z" fill="#7bb661"/>` },
-};
+/** A face in profile, looking right. n: nose, l: lips, c: chin, b: brow. Then the neck and shoulders. */
+const profile = ({ n = 0, l = 0, c = 0, b = 0, neck = 0, dress = 0 } = {}) => `
+  M${70 + b} 40 C${71 + b} 44 ${70 + b} 46 ${71 + b * 0.6} 48 C${74 + n * 0.5} 52 ${77 + n} 56 ${79 + n} 59.5
+  C${80 + n} 62 ${77 + n * 0.7} 63.5 74 63.8 C73.6 65.5 ${76 + l} 66.5 ${76 + l} 68.6 C${76 + l} 70 74.5 70.6 73.5 71
+  C75 71.8 ${75.5 + l * 0.8} 73 ${75 + l * 0.7} 74.4 C74.5 76 73 76.4 73 78 C${75 + c} 80 ${75.5 + c} 83 ${73.5 + c} 85.5
+  C71 88.5 66 88.5 ${60 - neck} 88 C${57 - neck} 90 ${56.5 - neck} 94 ${58 - neck} 97.5
+  ${dress ? 'C66 101 76 106 79 122 L14 122 C15 108 22 102 32 98' : 'C70 100 86 104 90 122 L8 122 C10 106 20 101 33 97'}
+  C36 92 36 86 33 80 C24 72 20 60 22 46 C24 28 36 20 50 20 C62 20 69 28 ${70 + b} 40 Z`;
+const ink = (d) => `<path d="${d}"/>`;
+const cut = (d, w = 1.6) => `<path d="${d}" class="cut" style="stroke-width:${w}"/>`;
 
-export const roofOf = (veg) => FOLK[veg]?.roof ?? '#777';
-
-const eye = (cx, cy, dx, dy) => `<ellipse cx="${cx}" cy="${cy}" rx="7" ry="8.5" fill="#fff"/>
-  <circle cx="${cx + dx}" cy="${cy + dy}" r="3.9" fill="${INK}"/>`;
-const line = (d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-function face(mood, x, y) {
-  const l = x - 11;
-  const r = x + 11;
-  if (mood === 'sleep') return line(`M${l - 6} ${y}q6 5 12 0M${r - 6} ${y}q6 5 12 0M${x - 3} ${y + 14}h6`);
-  if (mood === 'dead') {
-    const cross = (c) => `M${c - 5} ${y - 5}l10 10M${c + 5} ${y - 5}l-10 10`;
-    return line(`${cross(l)}${cross(r)}M${x - 6} ${y + 16}q6-6 12 0`);
-  }
-  if (mood === 'hush') return eye(l, y, 0, 0) + eye(r, y, 0, 0)
-    + `<rect x="${x - 12}" y="${y + 9}" width="24" height="10" rx="2" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`
-    + line(`M${x - 7} ${y + 14}h14`);
-  if (mood === 'sly') return eye(l, y, 3, 1) + eye(r, y, 3, 1)
-    + line(`M${l - 8} ${y - 11}l14 5M${r + 8} ${y - 11}l-14 5M${x - 9} ${y + 13}q10 8 18-2`);
-  if (mood === 'wild') return `<circle cx="${l}" cy="${y}" r="9" fill="#fff"/><circle cx="${r}" cy="${y}" r="6.5" fill="#fff"/>
-    <circle cx="${l}" cy="${y}" r="2.6" fill="${INK}"/><circle cx="${r + 1}" cy="${y - 1}" r="3.6" fill="${INK}"/>`
-    + line(`M${x - 10} ${y + 14}q3-4 6 0t6 0 6 0`);
-  return eye(l, y, 1.5, 1) + eye(r, y, 1.5, 1) + line(`M${x - 6} ${y + 13}q6 6 12 0`);
-}
-
-export function villager(veg, mood = 'awake') {
-  const f = FOLK[veg] ?? FOLK.potato;
-  return `<g class="folk">${f.body}<g class="face">${face(mood, f.x, f.y)}</g></g>`;
-}
-export const portrait = (veg, mood) => `<svg viewBox="0 0 100 100" aria-hidden="true">${villager(veg, mood)}</svg>`;
-
-const ROOFS = [
-  'M4 50 28 12q2-3 6-3l54 2q4 0 6 3l22 36q2 6-4 6H8q-6 0-4-6z',
-  'M4 50Q30 44 56 6q4-5 8 0 26 38 52 44 2 6-4 6H8q-6 0-4-6z',
-  'M4 50 22 24 40 26 62 4l18 20 16-4 20 30q2 6-4 6H8q-6 0-4-6z',
+const PEOPLE = [
+  // The gentleman: top hat, high collar
+  ink(profile({ n: 1, c: 1 })) + ink('M20 34 C30 28 62 26 79 33 C81 34 81 37 78 37 C62 33 36 34 22 39 C18 39 17 36 20 34 Z M29 32 L25 -2 C38 -7 58 -7 70 -3 L68 31 C56 27 40 28 29 32 Z')
+    + cut('M28.5 24 C41 19.5 57 19.5 68.5 23', 2.4) + cut('M37 97 C43 90 52 92 60 99 M60 99 L68 94 L70 104 L60 99 L52 108') + ink('M66 63 C62 66 58 74 60 82 L52 80 L50 58 Z'),
+  // The lady of the house: hair pinned high, earring, necklace
+  ink(profile({ n: -2, l: 1, c: -1, neck: 3, dress: 1 })) + ink('M70 38 C66 26 52 16 38 20 C24 24 16 38 20 54 C22 64 30 70 38 68 C50 62 46 48 58 44 C64 42 69 42 70 38 Z M22 34 C6 32 4 14 16 8 C28 2 44 6 46 18 C46 28 34 36 22 34 Z')
+    + cut('M14 16 C22 10 34 12 38 20 M12 24 C20 18 30 20 34 28 M30 40 C38 32 52 30 62 36 M27 50 C36 42 46 42 54 42') + '<circle cx="47" cy="70" r="2.4" class="dot"/>' + cut('M30 101 C40 110 54 110 63 102', 2),
+  // The docker: flat cap, stubble, scarf
+  ink(profile({ n: 3, l: -1, c: 3, b: 1 })) + ink('M18 44 C14 24 34 10 56 14 C66 16 74 24 76 32 L92 38 C94 40 92 43 88 42 L70 39 C54 34 36 36 24 47 Z')
+    + cut('M24 40 C38 30 58 29 73 34') + cut('M50 12 C52 18 58 22 66 24') + cut('M30 98 C40 92 52 94 62 100 M28 104 C42 97 56 99 70 106 M52 100 L56 122 M44 98 L44 122'),
+  // The widow: bonnet tied under the chin
+  ink(profile({ n: 0, l: 0, c: 0, neck: 2, dress: 1 })) + ink('M82 30 C76 12 54 4 36 10 C14 18 6 42 16 62 C22 74 34 80 46 78 C52 72 50 62 56 54 C62 46 78 44 82 30 Z M46 76 C52 84 58 88 64 88 L62 92 C54 92 46 86 42 78 Z')
+    + cut('M76 28 C64 20 46 26 42 44 C40 56 44 66 48 74', 2) + cut('M30 16 C20 28 18 46 28 62 M22 24 C14 36 14 48 20 58') + ink('M58 88 C64 92 72 90 72 96 C70 100 62 98 59 94 L62 108 L56 107 L54 92 Z'),
+  // The banker: bowler and moustache
+  ink(profile({ n: 2, l: 0, c: 0 })) + ink('M16 37 C20 32 26 33 30 34 C28 14 40 6 50 6 C62 6 70 16 69 32 C74 31 80 30 84 33 C85 36 80 38 74 38 C56 35 38 37 22 41 C17 41 14 40 16 37 Z')
+    + cut('M30 29 C42 25 57 24.5 69 27', 2.4) + ink('M71 62 C80 62 84 66 90 63 C88 71 78 72 72 69 Z') + cut('M56 98 L66 95 L66 104 L56 99 M56 99 L50 122'),
+  // The old captain: bald, full beard, pipe
+  ink(profile({ n: 4, b: 2 })) + ink('M50 62 C48 56 42 58 42 66 C40 84 46 104 62 112 C76 108 84 94 80 80 C80 74 78 70 74 69 L68 68 C62 70 54 70 50 62 Z')
+    + cut('M52 76 C52 90 56 100 63 106 M60 78 C60 90 63 98 68 102 M68 78 C69 88 71 92 74 94') + ink('M73 70 L94 76 L95 68 L104 69 C105 78 103 84 98 84 C94 84 92 82 91 79 L73 73 Z') + cut('M42 56 C46 53 48 58 45 62'),
+  // The rider: long braid, ribbon
+  ink(profile({ n: -1, l: 1, c: 0, neck: 2 })) + ink('M71 40 C68 24 54 14 38 18 C22 22 14 38 18 54 C14 62 6 66 6 78 C6 92 14 98 10 112 C20 106 24 94 20 84 C18 76 26 72 30 66 C36 60 44 58 48 48 C56 44 66 44 71 40 Z')
+    + cut('M28 34 C40 24 56 26 66 36 M24 46 C34 36 46 36 56 42') + cut('M8 70 L22 76 M7 82 L21 82 M10 94 L22 90', 2) + ink('M18 56 L4 48 L8 60 L2 68 L18 62 Z') + cut('M52 100 L58 112 L68 102'),
+  // The parson: wide flat hat, bands at the collar
+  ink(profile({ n: 0, c: -1, b: -1 })) + ink('M4 36 C24 28 72 26 98 34 C100 36 98 39 94 39 C70 34 32 35 10 41 C4 42 1 38 4 36 Z M28 33 C28 18 38 12 50 12 C62 12 70 18 70 31 C56 28 40 29 28 33 Z')
+    + cut('M29 28 C42 24 58 23.5 70 26', 2) + cut('M46 98 L62 99 M55 99 L52 116 L60 116 L61 100') + ink('M34 60 C30 74 30 84 36 90 L44 88 L46 60 Z'),
+  // The stranger: hood
+  ink(profile({ n: 1, l: 0, c: 1 })) + ink('M76 34 C70 14 52 2 34 8 C12 16 4 44 12 70 C14 82 10 94 4 104 L2 122 L94 122 C90 108 76 100 62 98 C52 92 50 80 54 68 C56 54 70 48 76 34 Z')
+    + cut('M70 32 C58 32 46 44 46 62 C44 78 48 92 58 98', 2.2) + cut('M58 98 C56 106 58 114 62 122 M20 40 C14 58 18 78 14 98 M32 24 C24 38 24 58 28 76'),
+  // The singer: short curls, high collar
+  ink(profile({ n: -1, l: 2, c: -1, neck: 3, dress: 1 })) + ink('M70 34 C76 28 72 18 64 18 C62 8 48 6 44 12 C36 4 22 10 24 20 C12 20 8 34 16 40 C6 46 8 60 18 62 C16 72 28 80 36 74 C46 76 52 66 46 58 C56 58 58 48 54 44 C62 46 70 42 70 34 Z')
+    + cut('M58 26 C62 24 66 26 65 31 M40 20 C46 16 52 20 50 26 M24 30 C28 26 34 28 34 34 M20 50 C26 46 32 50 30 56 M36 44 C42 40 47 44 45 50 M32 66 C36 62 42 64 41 69') + '<circle cx="51" cy="70" r="3" class="dot"/>' + cut('M31 96 C42 102 52 102 58 96 M30 101 C42 107 54 107 62 101', 1.8),
+  // The constable: tall helmet
+  ink(profile({ n: 0, c: 2 })) + ink('M18 40 C22 12 38 -4 50 -4 C64 -2 72 16 74 33 L84 40 C84 43 80 44 76 42 C58 36 38 38 24 46 C18 47 16 44 18 40 Z M46 -10 L54 -10 L54 0 L46 0 Z')
+    + cut('M23 34 C38 28 58 27 73 32', 2.2) + '<path d="M59 10 l3 5 5 .6 -4 4 1 5.5 -5 -2.6 -5 2.6 1 -5.5 -4 -4 5 -.6z" class="dot"/>' + cut('M56 45 C57 60 60 78 64 88') + cut('M50 97 L58 97 M60 104 L60 122'),
+  // The cook: headscarf knotted at the back
+  ink(profile({ n: 1, l: 1, c: 0, neck: 1, dress: 1 })) + ink('M73 35 C68 18 52 12 38 16 C22 20 14 36 18 54 L4 60 L10 66 L2 76 L20 68 C28 66 34 60 40 54 C50 46 64 44 73 41 Z')
+    + cut('M70 36 C56 34 38 40 24 56', 2.2) + ink('M40 54 C36 62 38 70 44 72 L50 60 Z') + cut('M36 100 L34 122 M56 100 L60 122 M36 108 L58 108'),
 ];
-const WALLS = ['#f3dfee', '#dfe6f7', '#f7e3cf', '#dcefe3', '#e9defa'];
 
-/**
- * A house with somebody at the window.
- * lit: the light is on. mood: the villager's face. shape: any number, picks a roof and a wall.
- */
-export function house({ veg, mood = 'awake', lit = true, shape = 0, dead = false, empty = false }) {
-  const roof = empty ? '#9d97bd' : roofOf(veg);
-  const wall = empty ? '#c9c5df' : WALLS[shape % WALLS.length];
-  const w = `w${Math.random().toString(36).slice(2, 8)}`;
-  const glass = dead || empty ? '#3a2f63' : lit ? 'var(--lit, #ffd86b)' : '#4b3f7c';
-  return `<svg viewBox="0 0 120 134" aria-hidden="true">
-    <rect x="${shape % 2 ? 84 : 24}" y="6" width="13" height="30" rx="2" fill="#7a5a78"/>
-    <path d="M12 50h96l-3 78q0 6-6 6H21q-6 0-6-6z" fill="${wall}"/>
-    <path d="M12 50h96l-.4 12q-48 9-95.200 0z" fill="${INK}" opacity=".18"/>
-    <path d="${ROOFS[shape % 3]}" fill="${roof}"/>
-    <path d="${ROOFS[shape % 3]}" fill="none" stroke="${INK}" stroke-opacity=".16" stroke-width="3"/>
-    <clipPath id="${w}"><rect x="25" y="60" width="70" height="62" rx="9"/></clipPath>
-    <rect class="glass" x="25" y="60" width="70" height="62" rx="9" fill="${glass}"/>
-    ${empty ? '' : `<g clip-path="url(#${w})" ${!lit && !dead ? 'opacity=".62"' : ''}>
-      <g transform="translate(28 ${mood === 'dead' ? 63 : 60}) scale(.64)">${villager(veg, mood)}</g></g>`}
-    <rect x="25" y="60" width="70" height="62" rx="9" fill="none" stroke="#fff" stroke-width="5"/>
-    <rect x="19" y="119" width="82" height="8" rx="3" fill="#fff"/>
-    ${dead ? `<g fill="#a5764a" stroke="${INK}" stroke-opacity=".35" stroke-width="2">
-      <rect x="14" y="72" width="92" height="13" rx="2" transform="rotate(13 60 79)"/>
-      <rect x="14" y="98" width="92" height="13" rx="2" transform="rotate(-9 60 104)"/></g>` : ''}
-  </svg>`;
+export const TINTS = ['#b8cad1', '#d9b7a6', '#c3c49a', '#b9b5cf', '#dcc58d', '#a9c4b3', '#d3a9ab', '#c9c3b4', '#9fb4c9', '#e0b98c', '#aab7a0', '#ccb0c2'];
+
+/** An oval portrait. flip: looking left. */
+export const portrait = (face, { flip = false } = {}) => `<svg viewBox="0 0 100 122" class="portrait" style="--tint:${TINTS[face % 12]}" aria-hidden="true">
+  <ellipse cx="50" cy="61" rx="49.5" ry="60.5" class="mat"/>
+  <g clip-path="inset(0 round 50%)"><g transform="${flip ? 'translate(88 27) scale(-.78 .78)' : 'translate(12 27) scale(.78)'}">${PEOPLE[face % 12]}</g></g></svg>`;
+
+/** The symbol of a role on the colour of its side. c is a card, or null for "nobody can tell". */
+export function sign(c) {
+  if (!c) return '<span class="sign unknown" aria-hidden="true">?</span>';
+  const { side, role } = readCard(c);
+  return `<svg viewBox="-60 -60 632 632" class="sign ${side}" aria-hidden="true">${SYMBOLS[role]}</svg>`;
 }
-
-// One sign per role, drawn on a 64 grid.
-const SIGNS = {
-  villager: '<path d="M10 34 32 14l22 20v20H10z" fill="#8fb7e8"/><rect x="26" y="38" width="12" height="16" fill="#2a1d47"/>',
-  doctor: '<rect x="8" y="20" width="48" height="34" rx="6" fill="#fff"/><path d="M22 20v-6h20v6" fill="none" stroke="#fff" stroke-width="5"/><path d="M28 26h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#e2445c"/>',
-  police: '<path d="m32 6 8 7 11-1 1 11 7 9-7 9-1 11-11-1-8 7-8-7-11 1-1-11-7-9 7-9 1-11 11 1z" fill="#ffc83d"/><path d="m32 20 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#2a1d47"/>',
-  investigator: '<circle cx="27" cy="27" r="16" fill="#cfe9ff" stroke="#fff" stroke-width="6"/><path d="m39 39 15 15" stroke="#ffb03d" stroke-width="9" stroke-linecap="round"/>',
-  lookout: '<path d="M4 32q28-34 56 0-28 34-56 0z" fill="#fff"/><circle cx="32" cy="32" r="12" fill="#3fae8a"/><circle cx="32" cy="32" r="5.500" fill="#2a1d47"/>',
-  trapper: '<path d="M8 44q24 18 48 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="m8 40 6-16 6 14 6-18 6 18 6-18 6 18 6-14 6 16" fill="none" stroke="#c9d3e6" stroke-width="5" stroke-linejoin="round"/>',
-  insane: '<path d="M32 32c4-4 9 1 6 6-4 7-15 5-17-3-3-11 9-20 20-16 14 5 17 22 8 32-11 12-31 9-38-5" fill="none" stroke="#ff9be0" stroke-width="6" stroke-linecap="round"/>',
-  impostor: '<path d="M32 6c14 14 18 24 16 34-2 12-10 18-16 18s-14-6-16-18C14 30 18 20 32 6z" fill="#e8315b"/><path d="m20 32 10 4M44 32l-10 4" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M24 46q8 5 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
-  silencer: '<path d="M10 14h44q4 0 4 4v22q0 4-4 4H32L20 56V44H10q-4 0-4-4V18q0-4 4-4z" fill="#fff"/><path d="m22 21 20 17M42 21 22 38" stroke="#e8315b" stroke-width="6" stroke-linecap="round"/>',
-  fool: '<path d="M10 46C4 30 8 16 20 16c4 8 8 12 12 14 4-2 8-6 12-14 12 0 16 14 10 30z" fill="#a55be0"/><path d="M32 30c4-2 8-6 12-14 12 0 16 14 10 30H32z" fill="#ffc83d"/><circle cx="20" cy="15" r="5" fill="#fff"/><circle cx="44" cy="15" r="5" fill="#fff"/><rect x="9" y="45" width="46" height="9" rx="4" fill="#fff"/>',
-};
-export const sign = (role) => `<svg viewBox="0 0 64 64" aria-hidden="true">${SIGNS[role] ?? ''}</svg>`;
 
 const ICONS = {
   mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
-  micoff: '<path d="M9 5a3 3 0 0 1 6 0v6M9 9v2a3 3 0 0 0 4.500 2.600M5 11a7 7 0 0 0 11 5.700M19 11a7 7 0 0 1-.6 2.800M12 18v4M3 3l18 18"/>',
-  chat: '<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>',
-  help: '<path d="M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.200-1.500 2.300M12 18.500v.1"/>',
+  micoff: '<path d="M9 5a3 3 0 0 1 6 0v6M9 9v2a3 3 0 0 0 4.5 2.6M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v4M3 3l18 18"/>',
+  chat: '<path d="M3 4h18v13h-9l-5 4v-4H3z"/>',
+  help: '<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .6-1.5 1.2-1.5 2.3M12 18.5v.1"/>',
   exit: '<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   bell: '<path d="M4 9v6h4l5 4V5L8 9zM16 9q2 3 0 6M19 6q4 6 0 12"/>',
-  belloff: '<path d="M4 9v6h4l5 4V5L8 9zM16.500 9.500l5 5M21.500 9.500l-5 5"/>',
+  belloff: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9.5l5 5M21.5 9.5l-5 5"/>',
 };
-export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+export const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">${ICONS[name]}</svg>`;

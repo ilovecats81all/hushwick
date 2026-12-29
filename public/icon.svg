@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#3b2f7a"/><path d="M6 32 18 10h30l10 22z" fill="#a04fb5"/><path d="M10 32h44v24H10z" fill="#f3dfee"/><rect x="18" y="35" width="28" height="19" rx="4" fill="#ffc83d"/><ellipse cx="27" cy="43" rx="4" ry="5" fill="#fff"/><ellipse cx="38" cy="43" rx="4" ry="5" fill="#fff"/><circle cx="28" cy="44" r="2.200" fill="#2a1d47"/><circle cx="39" cy="44" r="2.200" fill="#2a1d47"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 0 122 122"><style>.mat{fill:#b8cad1}g{fill:#14202b}.cut{fill:none;stroke:#b8cad1}.dot{fill:#b8cad1}</style>
+  <ellipse cx="50" cy="61" rx="50" ry="61" class="mat"/>
+  <g clip-path="url(#o)"><g transform="translate(12 27) scale(.78)"><path d="
+  M70 40 C71 44 70 46 71 48 C74.5 52 78 56 80 59.5
+  C81 62 77.7 63.5 74 63.8 C73.6 65.5 76 66.5 76 68.6 C76 70 74.5 70.6 73.5 71
+  C75 71.8 75.5 73 75 74.4 C74.5 76 73 76.4 73 78 C76 80 76.5 83 74.5 85.5
+  C71 88.5 66 88.5 60 88 C57 90 56.5 94 58 97.5
+  C70 100 86 104 90 122 L8 122 C10 106 20 101 33 97
+  C36 92 36 86 33 80 C24 72 20 60 22 46 C24 28 36 20 50 20 C62 20 69 28 70 40 Z"/><path d="M20 34 C30 28 62 26 79 33 C81 34 81 37 78 37 C62 33 36 34 22 39 C18 39 17 36 20 34 Z M29 32 L25 -2 C38 -7 58 -7 70 -3 L68 31 C56 27 40 28 29 32 Z"/><path d="M28.5 24 C41 19.5 57 19.5 68.5 23" class="cut" style="stroke-width:2.4"/><path d="M37 97 C43 90 52 92 60 99 M60 99 L68 94 L70 104 L60 99 L52 108" class="cut" style="stroke-width:1.6"/><path d="M66 63 C62 66 58 74 60 82 L52 80 L50 58 Z"/></g></g><clipPath id="o"><ellipse cx="50" cy="61" rx="50" ry="61"/></clipPath></svg>

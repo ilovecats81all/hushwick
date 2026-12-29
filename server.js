@@ -107,7 +107,7 @@ export function createServer({ timeScale = 1 } = {}) {
         if (rooms.size >= MAX_ROOMS) return send({ t: 'error', msg: 'The village is full right now. Try again in a few minutes.' });
         const r = new Room(newCode(), { timeScale, onEmpty: (x) => rooms.delete(x.code) });
         rooms.set(r.code, r);
-        return enter(r, r.add({ name: msg.name, veg: msg.veg, send }).member);
+        return enter(r, r.add({ name: msg.name, face: msg.face, send }).member);
       }
       if (msg.t === 'join') {
         const r = find();
@@ -116,7 +116,7 @@ export function createServer({ timeScale = 1 } = {}) {
           return send({ t: 'error', msg: 'No lobby has that code. Check the four letters with your host.' });
         }
         if (room === r) return undefined;
-        const { member, error } = r.add({ name: msg.name, veg: msg.veg, send });
+        const { member, error } = r.add({ name: msg.name, face: msg.face, send });
         return error ? send({ t: 'error', msg: error }) : enter(r, member);
       }
       if (msg.t === 'resume') {

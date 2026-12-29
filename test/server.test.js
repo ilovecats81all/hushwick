@@ -58,7 +58,7 @@ test('a whole game of one person and bots runs to the end by itself', async () =
   for (let i = 0; i < 7; i++) a.send({ t: 'bot' });
   a.send({ t: 'start' });
   const end = await a.until((m) => m.phase === 'end', 20000);
-  assert.ok(['innocent', 'impostor', 'fool'].includes(end.winner));
-  assert.ok(end.seats.every((s) => s.role));
+  assert.ok(end.winner);
+  assert.ok(end.seats.every((s) => s.card));
   server.stop();
 });

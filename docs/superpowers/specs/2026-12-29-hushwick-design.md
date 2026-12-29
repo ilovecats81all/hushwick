@@ -25,3 +25,8 @@ A public browser game of secret roles, in the style of Feign, for nights with fr
 - The village is a street of houses. A window's light goes out when that player is done for the night. The sun or moon crossing the sky is the timer.
 - Bots can fill seats, so one person can try the game.
 - Tie votes put nobody out. The first night has no kill by default.
+
+## Second version
+- **Roles:** the 17 roles of Feign, with seven of them on both sides. Written from published guides; the code and texts are our own. The old Villager, plain Impostor, Silencer and Fool are gone.
+- **Where guides disagree or say nothing:** a trap catches one visitor, the Provoker and the Blamer have two uses each, only victims of the Serial Killer, Sorcerer or Haunter lose their ability that night, and six rounds without a death is a draw.
+- **Look:** cut-paper silhouette portraits, one flat colour per scene, Besley and Libre Franklin. Blue, red and ochre are only used for the three sides. This replaces the vegetable villagers, the houses and the sun and moon.
