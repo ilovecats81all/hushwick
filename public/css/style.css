@@ -314,3 +314,7 @@ dialog::backdrop { background: #060d17c7; }
   .badge .sign, .remove { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 350px) {
+  /* The sound switch is also in the help window. */
+  #bar .sound { display: none; }
+}
