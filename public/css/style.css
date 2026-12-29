@@ -160,9 +160,10 @@ svg.portrait { overflow: visible; }
 /* Lobby */
 .lobby { display: grid; gap: 34px; }
 .gather { display: grid; gap: 24px; align-content: start; }
-.invite { display: grid; gap: 4px; }
+.invite { display: grid; gap: 4px; container-type: inline-size; }
 .invite p { color: var(--soft); font-weight: 600; }
-.code { font: 900 clamp(4.2rem, 23vw, 7rem)/1 var(--display); letter-spacing: .02em; margin: 0 0 10px -.03em; }
+/* Fits the widest letters (WMWM) in whatever space there is. */
+.code { font: 900 min(18.5cqw, 7rem)/1 var(--display); letter-spacing: .02em; margin: 0 0 10px -.03em; }
 .settings { display: flex; flex-direction: column; gap: 16px; border-top: 1.5px solid var(--line); padding-top: 22px; }
 .settings details { border-top: 1.5px solid var(--line); padding-top: 8px; }
 .settings details > * + * { margin-top: 14px; }
@@ -290,14 +291,22 @@ dialog::backdrop { background: #060d17c7; }
 @media (min-width: 1000px) {
   .with-chat #layout { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 28px; padding-right: 16px; }
   .with-chat #stage { width: 100%; }
-  .with-chat .lobby { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; }
-  .with-chat .lobby .code { font-size: 6rem; }
   .with-chat .lobby .plate { font-size: .84rem; }
   #chat { position: sticky; top: 14px; height: calc(100dvh - 84px); border-radius: 3px; }
   #chat .chat-head .round, .chat-button { display: none; }
 }
+/* With the chat beside it, the lobby only fits two columns on a wide screen. */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .with-chat .lobby { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .with-chat .lobby .settings { border-top: 1.5px solid var(--line); padding-top: 22px; }
+}
+@media (min-width: 1180px) {
+  .with-chat .lobby { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; }
+}
 @media (max-width: 480px) {
   .pill { padding: 0 11px; }
+  .segment { max-width: 100%; }
+  .segment button { min-width: 38px; padding-inline: 10px; }
   body:not([data-scene='home'], [data-scene='lobby']) #bar :is(.code-small-text, .sound) { display: none; }
   .pill .long { display: none; }
   .pill:has(.long) { width: 44px; padding: 0; }
